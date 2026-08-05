@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEXA Events — Enterprise Admin Module (Horizontal System)</title>
+  <meta name="description" content="AI-Powered Enterprise Event Management & Governance Platform Admin Module">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN for Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="app-root" class="horizontal-layout">
+    <!-- Top Fixed Header Zone (Brand, Search, Utilities) -->
+    <header class="top-header-bar">
+      <div class="header-container">
+        <!-- Brand Logo & Module Tag -->
+        <div class="brand-logo-group">
+          <div class="brand-logo">
+            <div class="brand-logo-icon">H</div>
+            <span class="brand-name">HEXA EVENTS</span>
+          </div>
+          <span class="badge badge-primary" style="font-size: 11px;">ADMIN MODULE</span>
+        </div>
+
+        <!-- Global Search Bar -->
+        <div class="search-container">
+          <i data-lucide="search" style="color: var(--text-muted); width: 18px; height: 18px;"></i>
+          <input type="text" id="global-search" class="search-input" placeholder="Search events, users, coordinators, audit logs (e.g. 'AI Summit')...">
+        </div>
+
+        <!-- Right Quick Actions & Profile -->
+        <div class="top-bar-actions">
+          <div class="date-display" id="date-display">Mon, Aug 03, 2026</div>
+
+          <button class="icon-btn" id="notifications-btn" title="Notification Center">
+            <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+            <span class="badge-dot"></span>
+          </button>
+
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <i data-lucide="moon" id="theme-icon" style="width: 18px; height: 18px;"></i>
+          </button>
+
+          <button class="icon-btn" id="messages-btn" title="Communication Center">
+            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+          </button>
+
+          <button class="icon-btn" id="logout-btn" title="Log Out / Sign Out" style="color: var(--color-error); margin-right: 8px;">
+            <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+          </button>
+
+          <!-- Top Right User Profile -->
+          <div class="header-user-pill" id="user-profile-pill">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80" alt="Admin Avatar" class="user-avatar-sm" id="header-user-avatar">
+            <div class="user-info-sm">
+              <span class="user-name-sm" id="header-user-name">Ramya Krishnan</span>
+              <span class="user-role-sm" id="header-user-role">Super Admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Horizontal Module Navigation Bar -->
+    <nav class="horizontal-nav-bar">
+      <div class="horizontal-nav-container" id="horizontal-nav">
+        <!-- Dynamic Horizontal Menu Items Rendered via JS -->
+      </div>
+    </nav>
+
+    <!-- Main Content Canvas (Full Width) -->
+    <main class="horizontal-content-wrapper">
+      <div class="content-canvas" id="content-canvas">
+        <!-- Dynamic Module Content Renders Here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Responsive JWT and SSO Login Container -->
+  <div id="login-page" class="login-page-wrapper">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="login-logo-icon">H</div>
+          <h2>HEXA EVENTS</h2>
+          <p>Enterprise Events Admin Portal</p>
+        </div>
+
+        <div class="login-tabs">
+          <button class="login-tab active" id="tab-jwt">JWT Login</button>
+          <button class="login-tab" id="tab-sso">SSO Login</button>
+        </div>
+
+        <!-- JWT Form -->
+        <form id="jwt-form" class="login-form active">
+          <div class="form-group-login">
+            <label>Corporate Email</label>
+            <div class="input-with-icon">
+              <i data-lucide="mail"></i>
+              <input type="email" id="jwt-email" class="login-input" placeholder="name@hexaevents.com" required value="ramya.krishnan@hexaevents.com">
+            </div>
+          </div>
+          <div class="form-group-login">
+            <label>Password</label>
+            <div class="input-with-icon">
+              <i data-lucide="lock"></i>
+              <input type="password" id="jwt-password" class="login-input" placeholder="••••••••" required value="admin123">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-login-submit">Authenticate with JWT</button>
+          <div class="login-tip">
+            <i data-lucide="info"></i>
+            <span>Try admin: <strong>ramya.krishnan@hexaevents.com</strong> / <strong>admin123</strong> or coordinator: <strong>sarah.j@hexaevents.com</strong> / <strong>coordinator123</strong></span>
+          </div>
+        </form>
+
+        <!-- SSO Form -->
+        <form id="sso-form" class="login-form">
+          <div class="form-group-login">
+            <label>Organization Email</label>
+            <div class="input-with-icon">
+              <i data-lucide="shield-check"></i>
+              <input type="email" id="sso-email" class="login-input" placeholder="username@hexaevents.com" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary btn-login-submit">Sign in with SSO ID</button>
+          <div class="login-tip">
+            <i data-lucide="info"></i>
+            <span>Access is restricted to corporate domains ending in <strong>@hexaevents.com</strong></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="login-loading-overlay" id="login-loading">
+        <div class="spinner-box">
+          <div class="spinner"></div>
+          <p id="spinner-text">Verifying token...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create & Edit Event Modal -->
+  <div class="modal-backdrop" id="event-form-modal">
+    <div class="modal-box modal-box-large">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="modal-title" id="event-modal-title">Create Platform Event</h3>
+        <button class="icon-btn" id="event-modal-close" style="padding: 4px;"><i data-lucide="x"></i></button>
+      </div>
+      <form id="event-edit-form" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="event-field-id">
+        <div class="grid-form-2">
+          <div>
+            <label class="form-label-bold">Event Title *</label>
+            <input type="text" id="event-field-title" class="form-input w-full" placeholder="e.g. AI Hackathon" required>
+          </div>
+          <div>
+            <label class="form-label-bold">Category *</label>
+            <select id="event-field-category" class="form-select w-full" required>
+              <option value="Technology">Technology</option>
+              <option value="Security">Security</option>
+              <option value="Management">Management</option>
+              <option value="Design">Design</option>
+              <option value="Engineering">Engineering (Hackathon)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-form-2">
+          <div>
+            <label class="form-label-bold">Venue & Room *</label>
+            <input type="text" id="event-field-venue" class="form-input w-full" placeholder="e.g. Innovation Hall B" required>
+          </div>
+          <div>
+            <label class="form-label-bold">Capacity *</label>
+            <input type="number" id="event-field-capacity" class="form-input w-full" min="1" value="100" required>
+          </div>
+        </div>
+        <div class="grid-form-2">
+          <div>
+            <label class="form-label-bold">Date *</label>
+            <input type="date" id="event-field-date" class="form-input w-full" required>
+          </div>
+          <div>
+            <label class="form-label-bold">Time Range *</label>
+            <input type="text" id="event-field-time" class="form-input w-full" placeholder="e.g. 09:00 AM - 05:00 PM" required>
+          </div>
+        </div>
+        <div class="grid-form-2">
+          <div>
+            <label class="form-label-bold">Lead Coordinator *</label>
+            <select id="event-field-coordinator" class="form-select w-full" required>
+              <!-- Populated dynamically via JS -->
+            </select>
+          </div>
+          <div>
+            <label class="form-label-bold">Event Status *</label>
+            <select id="event-field-status" class="form-select w-full" required>
+              <option value="Draft">Draft</option>
+              <option value="Published">Published</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="form-label-bold">Event Description</label>
+          <textarea id="event-field-desc" class="form-input w-full" rows="3" placeholder="Describe the event contents..."></textarea>
+        </div>
+
+        <!-- Submission Controls (Hackathon and General) -->
+        <div style="border-top: 1px solid var(--border-color); padding-top: 14px; margin-top: 4px;">
+          <h4 style="font-weight: 700; font-size: 14px; color: var(--color-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="file-check" style="width: 16px; height: 16px;"></i> Participant Submission Rules & Cutoff
+          </h4>
+          <div class="toggle-switch-row" style="padding: 6px 0; border-bottom: none;">
+            <div>
+              <div class="switch-label-title" style="font-size: 13px;">Enable Participant Project Submissions</div>
+              <div class="switch-label-desc" style="font-size: 11px;">Allow users to submit artifacts. Mandatory for Hackathons (Engineering).</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="event-field-subs-enabled"><span class="slider"></span></label>
+          </div>
+
+          <div id="submission-config-panel" style="display: none; flex-direction: column; gap: 12px; padding: 12px; background-color: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-color); margin-top: 8px;">
+            <div>
+              <label class="form-label-bold" style="font-size: 12px;">Submission Cutoff Deadline *</label>
+              <input type="datetime-local" id="event-field-subs-deadline" class="form-input w-full">
+            </div>
+            <div>
+              <label class="form-label-bold" style="font-size: 12px; display: block; margin-bottom: 4px;">Configured Requirements</label>
+              <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                  <input type="checkbox" id="event-field-sub-github" checked> GitHub Links (Optional)
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                  <input type="checkbox" id="event-field-sub-drive" checked> Google Drive Links (Optional)
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                  <input type="checkbox" id="event-field-sub-file" checked disabled> PDF/PPT Upload (Must)
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions" style="margin-top: 10px;">
+          <button type="button" class="btn btn-secondary" id="event-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Event Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Submissions Detail Modal -->
+  <div class="modal-backdrop" id="event-submissions-modal">
+    <div class="modal-box modal-box-large-width" style="max-width: 900px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div>
+          <h3 class="modal-title" id="submissions-modal-title" style="margin-bottom: 2px;">Participant Submissions</h3>
+          <p class="page-subtitle" id="submissions-modal-subtitle" style="margin-bottom: 0;">Cloud Native & DevOps Hackathon</p>
+        </div>
+        <button class="icon-btn" id="submissions-modal-close" style="padding: 4px;"><i data-lucide="x"></i></button>
+      </div>
+
+      <!-- Stats Summary inside submissions list -->
+      <div style="display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+        <div class="submission-mini-stat">
+          <span class="lbl">Registrations</span>
+          <span class="val" id="sub-stat-registered">85</span>
+        </div>
+        <div class="submission-mini-stat">
+          <span class="lbl">Submissions Received</span>
+          <span class="val" id="sub-stat-count">3</span>
+        </div>
+        <div class="submission-mini-stat">
+          <span class="lbl">Completion Rate</span>
+          <span class="val" id="sub-stat-rate" style="color: var(--color-success);">3.5%</span>
+        </div>
+      </div>
+
+      <!-- Policy Info Alert -->
+      <div style="background-color: var(--color-warning-light); border: 1px solid var(--color-warning); color: #92400E; padding: 10px 14px; border-radius: 8px; font-size: 12px; margin-bottom: 16px; display: flex; gap: 8px;">
+        <i data-lucide="shield-alert" style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;"></i>
+        <div>
+          <strong>Governance Upload Policy:</strong> Max file size limit: 10MB. File extensions strictly restricted to PDF/PPT. Admins hold soft-deletion permissions for inappropriate content. Flags will generate high-severity alerts in the security audit logs.
+        </div>
+      </div>
+
+      <!-- Submissions Table -->
+      <div style="overflow-x: auto; max-height: 380px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <table class="data-table" style="margin-bottom: 0;">
+          <thead>
+            <tr>
+              <th>Participant</th>
+              <th>Submitted At</th>
+              <th>GitHub Code Link</th>
+              <th>Google Drive Assets</th>
+              <th>Project Document</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="submissions-table-body">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 20px;">
+        <button class="btn btn-primary" id="submissions-modal-done">Done / Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal Component (Governance Rule 22) -->
+  <div class="modal-backdrop" id="confirmation-modal">
+    <div class="modal-box">
+      <div class="modal-icon warning" id="modal-icon-wrapper">
+        <i data-lucide="alert-triangle" id="modal-icon" style="width: 24px; height: 24px;"></i>
+      </div>
+      <h3 class="modal-title" id="modal-title">Confirm Administrative Action</h3>
+      <p class="modal-desc" id="modal-desc">Are you sure you wish to perform this critical action? This will be recorded into the immutable audit log (Rule 23).</p>
+      <div style="background-color: var(--bg-canvas); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 20px;" id="modal-rule-info">
+        <i data-lucide="shield" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
+        Governance Rule Enforced: Rule 22 - Critical action confirmation required.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm-btn">Confirm & Execute</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Load Data and Application Scripts -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
