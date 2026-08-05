@@ -1,19 +1,104 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartEvent AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEXA Events — Enterprise Admin Module (Horizontal System)</title>
+  <meta name="description" content="AI-Powered Enterprise Event Management & Governance Platform Admin Module">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN for Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="app-root" class="horizontal-layout">
+    <!-- Top Fixed Header Zone (Brand, Search, Utilities) -->
+    <header class="top-header-bar">
+      <div class="header-container">
+        <!-- Brand Logo & Module Tag -->
+        <div class="brand-logo-group">
+          <div class="brand-logo">
+            <div class="brand-logo-icon">H</div>
+            <span class="brand-name">HEXA EVENTS</span>
+          </div>
+          <span class="badge badge-primary" style="font-size: 11px;">ADMIN MODULE</span>
+        </div>
+
+        <!-- Global Search Bar -->
+        <div class="search-container">
+          <i data-lucide="search" style="color: var(--text-muted); width: 18px; height: 18px;"></i>
+          <input type="text" id="global-search" class="search-input" placeholder="Search events, users, coordinators, audit logs (e.g. 'AI Summit')...">
+        </div>
+
+        <!-- Right Quick Actions & Profile -->
+        <div class="top-bar-actions">
+          <div class="date-display" id="date-display">Mon, Aug 03, 2026</div>
+
+          <button class="icon-btn" id="notifications-btn" title="Notification Center">
+            <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+            <span class="badge-dot"></span>
+          </button>
+
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <i data-lucide="moon" id="theme-icon" style="width: 18px; height: 18px;"></i>
+          </button>
+
+          <button class="icon-btn" id="messages-btn" title="Communication Center">
+            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+          </button>
+
+          <!-- Top Right User Profile -->
+          <div class="header-user-pill" id="user-profile-pill">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80" alt="Admin Avatar" class="user-avatar-sm">
+            <div class="user-info-sm">
+              <span class="user-name-sm">Ramya Krishnan</span>
+              <span class="user-role-sm">Super Admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Horizontal Module Navigation Bar -->
+    <nav class="horizontal-nav-bar">
+      <div class="horizontal-nav-container" id="horizontal-nav">
+        <!-- Dynamic Horizontal Menu Items Rendered via JS -->
+      </div>
+    </nav>
+
+    <!-- Main Content Canvas (Full Width) -->
+    <main class="horizontal-content-wrapper">
+      <div class="content-canvas" id="content-canvas">
+        <!-- Dynamic Module Content Renders Here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal Component (Governance Rule 22) -->
+  <div class="modal-backdrop" id="confirmation-modal">
+    <div class="modal-box">
+      <div class="modal-icon warning" id="modal-icon-wrapper">
+        <i data-lucide="alert-triangle" id="modal-icon" style="width: 24px; height: 24px;"></i>
+      </div>
+      <h3 class="modal-title" id="modal-title">Confirm Administrative Action</h3>
+      <p class="modal-desc" id="modal-desc">Are you sure you wish to perform this critical action? This will be recorded into the immutable audit log (Rule 23).</p>
+      <div style="background-color: var(--bg-canvas); padding: 10px 14px; border-radius: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 20px;" id="modal-rule-info">
+        <i data-lucide="shield" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;"></i>
+        Governance Rule Enforced: Rule 22 — Critical action confirmation required.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm-btn">Confirm & Execute</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Load Data and Application Scripts -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
